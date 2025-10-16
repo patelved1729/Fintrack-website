@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINTRACK — Trading</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>FINTRACK</h1>
+      <div class="header-user">
+        <p class="tag">Welcome, <span id="username-display"></span>!</p>
+        <button id="logout-btn" class="btn ghost">Logout</button>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="btn ghost">Dashboard</a>
+        <a href="trading.html" class="btn ghost active">Trading</a>
+      </nav>
+    </header>
+
+    <section class="card summary-card">
+      <div class="summary">
+        <div>
+          <h3>Total Invested</h3>
+          <p id="total-invested">₹0.00</p>
+        </div>
+        <div>
+          <h3>Sales Value</h3>
+          <p id="total-sales">₹0.00</p>
+        </div>
+        <div>
+          <h3>Realized P/L</h3>
+          <p id="realized-pl">₹0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <form id="trade-form">
+        <input type="hidden" id="trade-id">
+        <div class="row">
+          <input id="asset-name" placeholder="Asset Name (e.g., BTC, AAPL)" required>
+          <input id="quantity" type="number" step="any" placeholder="Quantity" required>
+        </div>
+        <div class="row">
+          <input id="price" type="number" step="any" placeholder="Price per Unit" required>
+          <select id="trade-type">
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+          </select>
+          <input id="trade-date" type="date" required>
+        </div>
+        <div class="row actions">
+          <button type="submit" class="btn">Add Trade</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Trade History</h2>
+      </div>
+      <div id="list-loader" class="loader-container" style="display: none;">
+        <div class="loader"></div>
+      </div>
+      <div class="table-container">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th class="text-right">Quantity</th>
+              <th class="text-right">Price</th>
+              <th class="text-right">Total Value</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trade-list"></tbody>
+        </table>
+      </div>
+      <p id="empty-state" style="display: none;">No trades yet. Add one to get started!</p>
+    </section>
+
+  </main>
+
+  <script src="trading.js"></script>
+</body>
+</html>
